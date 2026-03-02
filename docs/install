@@ -1,0 +1,20 @@
+$InstallDir = "$env:APPDATA\ntfetch"
+$BinDir = Join-Path $InstallDir "bin"
+$ScriptPath = Join-Path $InstallDir "ntfetch.ps1"
+$LauncherPath = Join-Path $BinDir "ntfetch.bat"
+$RawUrl = "https://raw.githubusercontent.com/serifpersia/ntfetch/main/ntfetch.ps1"
+
+if (-not (Test-Path $BinDir)) { New-Item -ItemType Directory -Path $BinDir -Force | Out-Null }
+
+Invoke-WebRequest -Uri $RawUrl -OutFile $ScriptPath
+
+$BatContent = "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"$ScriptPath`" --update`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"$ScriptPath`" %*"
+Set-Content -Path $LauncherPath -Value $BatContent
+
+$UserPath = [System.Environment]::GetEnvironmentVariable("Path", "User")
+if ($UserPath -notlike "*$BinDir*") {
+    [System.Environment]::SetEnvironmentVariable("Path", "$UserPath;$BinDir", "User")
+}
+
+Write-Host "NTfetch installed successfully." -ForegroundColor Green
+Write-Host "Restart your terminal and type 'ntfetch' to run it." -ForegroundColor White
