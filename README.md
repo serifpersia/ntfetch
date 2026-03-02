@@ -2,6 +2,8 @@
 
 A minimalist system information tool for Windows 10 & 11, written in PowerShell.
 
+<img width="1483" height="792" alt="image" src="https://github.com/user-attachments/assets/8c84cf6e-b738-4194-9cbf-e4569c163f48" />
+
 ## Installation
 
 Open a PowerShell terminal and run this single command:
